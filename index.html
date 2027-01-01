@@ -1,1 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>telebirr SuperApp</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: #111827; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+    #app-shell { width: 100%; max-width: 420px; height: 100vh; max-height: 880px; background: #F4F6F5; position: relative; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 20px 45px rgba(0,0,0,0.6); }
+    @media (min-width: 500px) { #app-shell { height: 92vh; border-radius: 30px; border: 5px solid #1f2937; } }
+    .tb-green { background-color: #8DC63F; }
+    .tb-text-green { color: #8DC63F; }
+    .tb-blue { background-color: #0072BC; }
+    .tb-text-blue { color: #0072BC; }
+    .tb-yellow { color: #FDB913; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .wave-bottom { background: #8DC63F; border-top-left-radius: 50% 35px; border-top-right-radius: 50% 35px; border-top: 4px solid #FDB913; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade { animation: fadeIn 0.2s ease-out forwards; }
+    @keyframes scanLine { 0%, 100% { top: 12%; } 50% { top: 85%; } }
+    .scanner-beam { animation: scanLine 2s infinite ease-in-out; }
+  </style>
+</head>
+<body>
+<div id="app-shell">
 
+  <!-- 1. SPLASH -->
+  <div id="view-splash" class="absolute inset-0 bg-white z-50 flex flex-col items-center justify-center">
+    <svg width="105" height="105" viewBox="0 0 120 120" fill="none">
+      <path d="M56 12C56 12 58 38 92 42H56V12Z" fill="#0072BC" stroke="#0072BC" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M12 54H44C40 72 34 82 34 82C34 62 12 54 12 54Z" fill="#0072BC" stroke="#0072BC" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M98 54H54C46 74 48 106 76 106C96 106 104 88 94 74C86 64 70 70 72 82C73 88 80 90 84 86" stroke="#0072BC" stroke-width="8" stroke-linecap="round"/>
+    </svg>
+    <div class="mt-3 text-center">
+      <div class="text-2xl font-extrabold"><span class="tb-text-blue">ቴሌብር</span> <span class="tb-text-yellow">telebirr</span></div>
+      <div class="text-sm font-bold tb-text-blue">SuperApp</div>
+    </div>
+    <div class="absolute bottom-8 text-xs text-gray-400 font-semibold">ethio telecom</div>
+  </div>
+
+  <!-- 2. ONBOARDING -->
+  <div id="view-onboarding" class="hidden absolute inset-0 bg-white z-40 flex flex-col justify-between">
+    <div class="flex justify-between items-center px-5 pt-4">
+      <div class="flex items-center gap-1.5"><span class="w-5 h-5 rounded-full tb-green text-white flex items-center justify-center font-bold text-xs">e</span><span class="text-xs font-bold text-gray-700">ethio telecom</span></div>
+      <div class="text-xs font-extrabold"><span class="tb-text-blue">ቴሌብር</span> <span class="tb-text-yellow">telebirr</span></div>
+    </div>
+    <div class="flex justify-end px-5"><button onclick="goToView('view-login')" class="text-xs font-bold tb-text-blue">SKIP &raquo;</button></div>
+
+    <div id="slide-0" class="slide-item flex-1 flex flex-col justify-between">
+      <div class="flex-1 flex flex-col items-center justify-center px-6">
+        <div class="flex items-center gap-3">
+          <svg width="70" height="70" viewBox="0 0 120 120" fill="none">
+            <path d="M56 12C56 12 58 38 92 42H56V12Z" fill="#0072BC" stroke="#0072BC" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M12 54H44C40 72 34 82 34 82C34 62 12 54 12 54Z" fill="#0072BC" stroke="#0072BC" stroke-width="5" stro
+
+ke-linejoin="round"/>
+            <path d="M98 54H54C46 74 48 106 76 106C96 106 104 88 94 74C86 64 70 70 72 82C73 88 80 90 84 86" stroke="#0072BC" stroke-width="8" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <div class="text-3xl font-extrabold tb-text-blue leading-none">ቴሌብር</div>
+            <div class="text-3xl font-extrabold tb-text-yellow leading-tight">telebirr</div>
+          </div>
+        </div>
+        <div class="text-2xl font-extrabold mt-3"><span class="tb-text-blue">Super</span> <span class="tb-text-yellow">App</span></div>
+      </div>
+      <div class="wave-bottom h-60 flex flex-col items-center justify-between py-7 px-6 text-white text-center">
+        <div><h2 class="text-xl font-bold">Welcome!</h2><p class="text-xs text-white/90 mt-1">Fast, Convenient & Secure Digital Finance</p></div>
+        <button onclick="nextSlide(1)" class="bg-white/25 text-white text-xs font-bold px-6 py-2 rounded-full">Next &rarr;</button>
+      </div>
+    </div>
+
+    <div id="slide-1" class="slide-item hidden flex-1 flex flex-col justify-between">
+      <div class="flex-1 flex items-center justify-center">
+        <div class="w-48 h-48 rounded-full bg-blue-50 flex items-center justify-center border-2 border-dashed border-blue-200 relative">
+          <i class="fa-solid fa-fingerprint text-6xl tb-text-green"></i>
+          <span class="absolute -top-2 -right-2 w-10 h-10 rounded-full tb-blue text-white flex items-center justify-center"><i class="fa-solid fa-shield-halved"></i></span>
+        </div>
+      </div>
+      <div class="wave-bottom h-60 flex flex-col items-center justify-between py-7 px-6 text-white text-center">
+        <div><h2 class="text-xl font-bold">Biometric Authentication</h2><p class="text-xs text-white/90 mt-1">Keep your Account Safe & Secured</p></div>
+        <button onclick="nextSlide(2)" class="bg-white/25 text-white text-xs font-bold px-6 py-2 rounded-full">Next &rarr;</button>
+      </div>
+    </div>
+
+    <div id="slide-2" class="slide-item hidden flex-1 flex flex-col justify-between">
+      <div class="flex-1 flex items-center justify-center px-5">
+        <div class="grid grid-cols-2 gap-2 w-full max-w-xs text-[11px] font-bold text-gray-700">
+          <div class="bg-white border p-2.5 rounded-xl"><i class="fa-solid fa-cart-shopping text-red-500 mr-1.5"></i>E-Commerce</div>
+          <div class="bg-white border p-2.5 rounded-xl"><i class="fa-solid fa-bolt text-amber-500 mr-1.5"></i>Utility Payment</div>
+          <div class="bg-white border p-2.5 rounded-xl"><i class="fa-solid fa-motorcycle text-yellow-600 mr-1.5"></i>Food Delivery</div>
+          <div class="bg-white border p-2.5 rounded-xl"><i class="fa-solid fa-plane tb-text-green mr-1.5"></i>Airline Ticket</div>
+          <div class="bg-white border p-2.5 rounded-xl"><i class="fa-solid fa-taxi text-yellow-500 mr-1.5"></i>Taxi</div>
+          <div class="bg-white border p-2.5 rounded-xl"><i class="fa-solid fa-hand-holding-heart tb-text-green mr-1.5"></i>Fundraise</div>
+        </div>
+      </div>
+      <div class="wave-bottom h-60 flex flex-col items-center justify-between py-6 px-6 text-white text-center">
+        <div><h2 class="text-xl font-bold">All-in-one App</h2><p class="text-xs text-white/90 mt-1">Get Access to your Favorite Apps</p></div>
+        <button onclick="goToView('view-login')" class="tb-blue text-white font-bold text-sm px-12 py-3 rounded-full shadow-lg">Get Start</button>
+      </div>
+    </div>
+
+    <div class="tb-green pb-4 flex justify-center gap-2">
+      <span id="dot-0" class="w-2.5 h-2.5 rounded-full bg-[#0072BC]"></span>
+      <span id="dot-1" class="w-2.5 h-2.5 rounded-full bg-white/50"></span>
+      <span id="dot-2" class="w-2.5 h-2.5 rounded-full bg-white/50"></span>
+    </div>
+  </div>
+
+  <!-- 3. LOGIN & PIN -->
+  <div id="view-login" class="hidden absolute inset-0 bg-[#F7FBF2] z-30 flex flex-col justify-between p-6">
+    <div>
+      <div class="flex justify-between items-center">
+        <div class="flex items-center gap-1.5"><span class="w-5 h-5 rounded-full tb-green text-white flex items-c
+
+enter justify-center font-bold text-xs">e</span><span class="text-xs font-bold text-gray-700">ethio telecom</span></div>
+        <div class="text-xs font-extrabold"><span class="tb-text-blue">ቴሌብር</span> <span class="tb-text-yellow">telebirr</span></div>
+      </div>
+      <div class="text-center mt-12">
+        <h1 class="text-xl font-extrabold tb-text-blue">Welcome to telebirr SuperApp</h1>
+        <p class="text-sm font-bold tb-text-blue mt-1">All-in-One</p>
+        <h2 class="text-xl font-extrabold text-gray-900 mt-6">Login</h2>
+        <div class="h-1 w-14 tb-green mx-auto mt-1 rounded-full"></div>
+      </div>
+
+      <div id="login-step-phone" class="mt-8">
+        <label class="block text-xs font-semibold text-gray-600 mb-1.5">Mobile Number</label>
+        <div class="flex items-center bg-white border-2 border-[#8DC63F] rounded-xl px-3.5 py-3">
+          <span class="text-sm font-bold text-gray-800 pr-2 border-r">+251</span>
+          <input id="login-phone-input" type="tel" maxlength="9" value="911234567" class="w-full pl-3 text-sm font-bold outline-none bg-transparent" />
+        </div>
+        <button onclick="proceedToPin()" class="w-full mt-6 tb-blue text-white font-bold py-3.5 rounded-xl shadow">Next</button>
+        <div class="text-center mt-5 text-xs">Don't have an account? <button onclick="showToast('Demo Account Ready!')" class="font-bold tb-text-green">Create New Account</button></div>
+      </div>
+
+      <div id="login-step-pin" class="hidden mt-8">
+        <div class="flex justify-between text-xs mb-2">
+          <span>PIN for <b id="display-login-phone">+251911234567</b></span>
+          <button onclick="backToPhone()" class="font-bold tb-text-blue">Change</button>
+        </div>
+        <input id="login-pin-input" type="password" maxlength="6" value="123456" class="w-full text-center tracking-[0.6em] text-xl font-extrabold bg-white border-2 border-[#8DC63F] rounded-xl py-3 outline-none" />
+        <button onclick="completeLogin()" class="w-full mt-5 tb-green text-white font-bold py-3.5 rounded-xl shadow">Verify & Login</button>
+      </div>
+    </div>
+    <div class="text-center text-[11px] text-gray-400">@2026 Ethio telecom. All rights reserved • 1.0.0</div>
+  </div>
+
+  <!-- 4. MAIN DASHBOARD -->
+  <div id="view-main" class="hidden flex-1 flex flex-col h-full overflow-hidden">
+    <div class="bg-white px-4 py-2 flex justify-between items-center border-b shrink-0">
+      <div class="flex items-center gap-1.5"><span class="w-5 h-5 rounded-full tb-green text-white flex items-center justify-center font-bold text-[10px]">e</span><span class="text-xs font-extrabold text-gray-800">ethio telecom</span></div>
+      <div class="text-xs font-extrabold"><span class="tb-text-blue">ቴሌብር</span> <span class="tb-text-yellow">telebirr</span></div>
+    </div>
+
+    <div id="main-scroll-area" class="flex-1 overflow-y-auto no-scrollbar pb-20">
+      <!-- TAB HOME -->
+      <div id="tab-home" class="animate-fade">
+        <div class="tb-green text-white px-4 pt-3 pb-5 rounded-b-2xl">
+          <div class="flex justify-between items-center">
+            <div class="flex items-center gap-2">
+              <div class="w-9 h-9 rounded-full bg-amber-100 border-2 border-white flex items-center justify-center text-amber-800 font-bold"><i class="fa-solid fa-user"></i></div>
+              <div class="text-sm font-bold">Selam, CXQMD</div>
+            </div>
+            <div class="flex items-center gap-3.5 text-sm">
+              <button onclick="openActionModal('search')"><i class="fa-solid fa-magnifying-glass"></i></button>
+              <button onclick="showToast('99+ Unread Ethio telecom Alerts')" class="relative"><i class="fa-regular fa-bell"></i><span class="absolute -top-2 -right-2 bg-red-600 text-white text-[9px] font-bold px-1 rounded-full">99+</span></button>
+              <button onclick="toggleAppLang()" class="text-xs font-bold"><span id="header-lang-label">English</span> &#9662;</button>
+            </div>
+          </div>
+
+          <div class="text-center mt-4">
+            <div class="text-xs font-semibold flex i
+
+tems-center justify-center gap-2">
+              <span>Balance (ETB)</span>
+              <button onclick="toggleBalanceVisibility()"><i id="eye-icon-main" class="fa-regular fa-eye"></i></button>
+            </div>
+            <div id="display-main-balance" class="text-2xl font-extrabold tracking-wider mt-1">12,450.00</div>
+          </div>
+
+          <div class="flex justify-between items-center mt-4 pt-2 border-t border-white/20 text-xs">
+            <div><div class="text-white/90">endekise (ETB)</div><div id="display-endekise-balance" class="font-extrabold text-sm">500.00</div></div>
+            <div class="text-right"><div class="text-white/90">Reward (ETB)</div><div id="display-reward-balance" class="font-extrabold text-sm">85.50</div></div>
+          </div>
+        </div>
+
+        <div class="bg-[#F7941D] text-white text-[11px] font-extrabold text-center py-1">ONE APP FOR ALL YOUR NEEDS!</div>
+
+        <div class="px-3.5 pt-3">
+          <div class="grid grid-cols-4 gap-2.5 text-center">
+            <button onclick="openActionModal('send_money')" class="bg-white rounded-xl p-2.5 flex flex-col items-center shadow-xs"><div class="w-9 h-9 rounded-lg bg-green-50 flex items-center justify-center tb-text-green text-lg mb-1"><i class="fa-solid fa-money-bill-transfer"></i></div><span class="text-[11px] font-semibold">Send Money</span></button>
+            <button onclick="openActionModal('buy_airtime')" class="bg-white rounded-xl p-2.5 flex flex-col items-center shadow-xs relative"><span class="absolute top-1 right-1 bg-amber-400 text-white text-[8px] font-extrabold px-1 rounded">10%+</span><div class="w-9 h-9 rounded-lg bg-green-50 flex items-center justify-center tb-text-green text-lg mb-1"><i class="fa-solid fa-mobile-screen"></i></div><span class="text-[11px] font-semibold">Buy Airtime</span></button>
+            <button onclick="openActionModal('buy_package')" class="bg-white rounded-xl p-2.5 flex flex-col items-center shadow-xs relative"><span class="absolute top-1 right-1 bg-amber-400 text-white text-[8px] font-extrabold px-1 rounded">10%+</span><div class="w-9 h-9 rounded-lg bg-green-50 flex items-center justify-center tb-text-green text-lg mb-1"><i class="fa-solid fa-gift"></i></div><span class="text-[11px] font-semibold">Buy Package</span></button>
+            <button onclick="openActionModal('cash_in_out')" class="bg-white rounded-xl p-2.5 flex flex-col items-center shadow-xs"><div class="w-9 h-9 rounded-lg bg-green-50 flex items-center justify-center tb-text-green text-lg mb-1"><i class="fa-solid fa-wallet"></i></div><span class="text-[11px] font-semibold">Cash In/Out</span></button>
+            <button onclick="openSubView('view-financial')" class="bg-white rounded-xl p-2.5 flex flex-col items-center shadow-xs"><div class="w-9 h-9 rounded-full bg-[#1E2756] flex items-center justify-center text-amber-400 text-sm mb-1"><i class="fa-solid fa-coins"></i></div><span class="text-[11px] font-semibold">Financial Service</span></button>
+            <button onclick="openActionModal('pay_merchant')" class="bg-white rounded-xl p-2.5 flex flex-col items-center shadow-xs"><div class="w-9 h-9 rounded-lg bg-green-50 flex items-center justify-center tb-text-green text-lg mb-1"><i class="fa-solid fa-store"></i></div><span class="text-[11px] font-semibold">Pay for Merchant</span></button>
+            <button onclick="switchMainTab('tab-payment')" class="bg-white rounded-xl p-2.5 flex flex-col items-center shadow-xs"><div class="w-9 h-9 rounded-lg bg-green-50 flex items-center justify-center tb-text-green text-lg mb-1"><i class="fa-solid fa-file-invoice-dollar"></i></div><span class="text-[11px] font-semibold">Payment</span></button>
+            <button onclick="switchMainTab('tab-apps')" class="bg-white rounded-xl p-2.5 flex flex-col items-center shadow-xs"><span class="w-full bg-amber-400 text-white text-[8px] font-bold py-0.5 mb-1 rounded-xs">Pay with telebirr</span><div class="w-7 h-7 rounded bg-green-50 flex items-center justify-center tb-text-green mb-1"><i class="fa-solid fa-table-cells-large"></i></div><span class="text-[
+
+11px] font-semibold">Apps</span></button>
+          </div>
+
+          <div onclick="openMiniApp('Telegebeya')" class="mt-3.5 rounded-2xl bg-gradient-to-r from-[#8DC63F] to-emerald-700 p-3.5 text-white flex items-center justify-between cursor-pointer">
+            <div><span class="bg-amber-400 text-blue-950 text-[10px] font-extrabold px-2 py-0.5 rounded-full">tele</span><h3 class="text-xl font-extrabold">gebeya</h3><p class="text-[11px] bg-black/20 px-2 py-0.5 rounded-full inline-block mt-1">Online Shopping</p></div>
+            <i class="fa-solid fa-bag-shopping text-4xl opacity-80"></i>
+          </div>
+
+          <div class="flex justify-end mt-2.5">
+            <button onclick="openSubView('view-transactions')" class="text-xs font-bold tb-text-blue">Transaction Details &rsaquo;</button>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2.5 mt-2 text-center">
+            <button onclick="openBillPayModal('Ethio telecom Postpaid Bill')" class="bg-white rounded-xl p-2.5 flex flex-col items-center shadow-xs"><div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center tb-text-green font-extrabold mb-1">e</div><span class="text-[10px] font-semibold">Pay Ethio telecom Bill</span></button>
+            <button onclick="showToast('No Scheduled Payments')" class="bg-white rounded-xl p-2.5 flex flex-col items-center shadow-xs"><div class="w-8 h-8 rounded-lg bg-green-50 flex items-center justify-center tb-text-green mb-1"><i class="fa-regular fa-calendar-check"></i></div><span class="text-[10px] font-semibold">Schedule payment</span></button>
+            <button onclick="openActionModal('transfer_bank')" class="bg-white rounded-xl p-2.5 flex flex-col items-center shadow-xs"><div class="w-8 h-8 rounded-lg bg-green-50 flex items-center justify-center tb-text-green mb-1"><i class="fa-solid fa-building-columns"></i></div><span class="text-[10px] font-semibold">Transfer to Bank</span></button>
+            <button onclick="openActionModal('send_money')" class="bg-white rounded-xl p-2.5 flex flex-col items-center shadow-xs"><div class="w-8 h-8 rounded-lg bg-green-50 flex items-center justify-center tb-text-green mb-1"><i class="fa-solid fa-wallet"></i></div><span class="text-[10px] font-semibold">Transfer to Wallet</span></button>
+          </div>
+
+          <div class="mt-4 mb-2 flex items-center gap-2">
+            <button onclick="openActionModal('scan_qr')" class="flex-1 tb-blue text-white font-bold py-3 rounded-xl shadow-md flex items-center justify-center gap-2"><i class="fa-solid fa-qrcode text-lg"></i><span class="text-sm">Scan QR</span></button>
+            <button onclick="showToast('Nearby Agents in Addis Ababa')" class="w-11 h-11 rounded-full bg-white shadow-md flex items-center justify-center tb-text-green text-lg border"><i class="fa-solid fa-location-dot"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB PAYMENT -->
+      <div id="tab-payment" class="hidden animate-fade">
+        <div class="tb-green text-white px-4 py-3.5 flex items-center justify-between">
+          <button onclick="switchMainTab('tab-home')" class="w-8 h-8 rounded-full bg-black/20 flex items-center justify-center"><i class="fa-solid fa-arrow-left text-sm"></i></button>
+          <h2 class="text-base font-bold">Payment</h2>
+          <button onclick="openActionModal('search')"><i class="fa-solid fa-magnifying-glass text-sm"></i></button>
+        </div>
+        <div class="p-3.5 space-y-2.5" id="payment-categories-list"></div>
+        <div onclick="openSubView('view-financial')" class="mx-3.5 mt-2 mb-4 rounded-2xl tb-green p-4 text-white cursor-pointer">
+          <div class="text-sm font-extrabold italic">Financial Services for All!</div>
+          <div class="grid grid-cols-3 gap-2 mt-3 text-center">
+            <div class="bg-amber-400 text-gray-900 rounded-xl py-1.5"><div class="text-xs font-extrabold">mela</div><div class="text-[9px]">Credit</div></div>
+            <div class="bg-[#0072BC] text-white rounded-xl py-1.5"><div class="text-xs font-extrabold">endeKise</div><div class="text-[9px]">Ove
+
+rdraft</div></div>
+            <div class="bg-emerald-700 text-white rounded-xl py-1.5"><div class="text-xs font-extrabold">sanduq</div><div class="text-[9px]">Saving</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB APPS -->
+      <div id="tab-apps" class="hidden animate-fade">
+        <div class="tb-green text-white px-4 py-3.5 flex items-center justify-between">
+          <button onclick="switchMainTab('tab-home')" class="w-8 h-8 rounded-full bg-black/20 flex items-center justify-center"><i class="fa-solid fa-arrow-left text-sm"></i></button>
+          <h2 class="text-base font-bold">Apps</h2>
+          <button onclick="openActionModal('search')"><i class="fa-solid fa-magnifying-glass text-sm"></i></button>
+        </div>
+        <div class="p-3.5">
+          <div class="grid grid-cols-3 gap-2.5" id="mini-apps-grid"></div>
+          <div onclick="openActionModal('buy_airtime')" class="my-3.5 rounded-2xl tb-green p-3.5 text-white flex items-center justify-between cursor-pointer">
+            <div class="text-sm font-bold">Buy Airtime<br>via <span class="text-amber-300">telebirr</span></div>
+            <div class="w-14 h-14 rounded-full tb-blue flex flex-col items-center justify-center font-extrabold border-2 border-white"><span class="text-lg">10%</span><span class="text-[9px]">OFF</span></div>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5" id="mini-apps-grid-2"></div>
+        </div>
+      </div>
+
+      <!-- TAB ACCOUNT -->
+      <div id="tab-account" class="hidden animate-fade">
+        <div class="tb-green text-white p-5 rounded-b-3xl flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-full bg-white tb-text-green flex items-center justify-center text-2xl font-bold"><i class="fa-solid fa-user"></i></div>
+          <div><h2 class="text-lg font-extrabold">Selam, CXQMD</h2><p id="account-phone-label" class="text-xs">+251 911234567</p></div>
+        </div>
+        <div class="p-4 space-y-2.5">
+          <button onclick="openActionModal('my_qr')" class="w-full bg-white p-3.5 rounded-xl flex justify-between items-center text-sm font-semibold"><span><i class="fa-solid fa-qrcode tb-text-blue mr-2.5"></i>My Receive QR Code</span><span>&rsaquo;</span></button>
+          <button onclick="openSubView('view-transactions')" class="w-full bg-white p-3.5 rounded-xl flex justify-between items-center text-sm font-semibold"><span><i class="fa-solid fa-clock-rotate-left tb-text-green mr-2.5"></i>Transaction History</span><span>&rsaquo;</span></button>
+          <button onclick="openSubView('view-financial')" class="w-full bg-white p-3.5 rounded-xl flex justify-between items-center text-sm font-semibold"><span><i class="fa-solid fa-piggy-bank text-amber-500 mr-2.5"></i>Mela & Sanduq</span><span>&rsaquo;</span></button>
+          <button onclick="resetDemoData()" class="w-full bg-white p-3.5 rounded-xl flex justify-between items-center text-sm font-semibold"><span><i class="fa-solid fa-rotate text-purple-600 mr-2.5"></i>Reset Demo Data</span><span>&rsaquo;</span></button>
+          <button onclick="logoutApp()" class="w-full bg-red-50 text-red-600 p-3.5 rounded-xl font-bold text-sm mt-3">Log Out</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <div class="tb-green text-white h-16 px-2 flex items-center justify-around shrink-0 z-20">
+      <button onclick="switchMainTab('tab-home')" id="nav-tab-home" class="nav-btn flex flex-col items-center w-16"><span class="nav-dot w-2 h-2 rounded-full bg-white mb-0.5"></span><i class="fa-solid fa-house"></i><span class="text-[11px] font-bold">Home</span></button>
+      <button onclick="switchMainTab('tab-payment')" id="nav-tab-payment" class="nav-btn flex flex-col items-center w-16 opacity-80"><span class="nav-dot hidden w-2 h-2 rounded-full bg-white mb-0.5"></span><i class="fa-regular fa-credit-card"></i><span class="text-[11px]">Payment</span></button>
+      <button onclick="switchMainTab('tab-apps')" id="nav-tab-apps" class="nav-btn flex flex-col items-center w-16 opacity-80"><span class="nav-dot hidden w-2 h-2 roun
+
+ded-full bg-white mb-0.5"></span><i class="fa-solid fa-table-cells-large"></i><span class="text-[11px]">Apps</span></button>
+      <button onclick="switchMainTab('tab-account')" id="nav-tab-account" class="nav-btn flex flex-col items-center w-16 opacity-80"><span class="nav-dot hidden w-2 h-2 rounded-full bg-white mb-0.5"></span><i class="fa-regular fa-user"></i><span class="text-[11px]">Account</span></button>
+    </div>
+  </div>
+
+  <!-- 5. FINANCIAL SERVICE (DASHEN / MELA / SANDUQ) -->
+  <div id="view-financial" class="hidden absolute inset-0 bg-[#F4F6F5] z-30 flex flex-col animate-fade">
+    <div class="bg-white px-4 py-3 flex items-center gap-3 border-b">
+      <button onclick="closeSubView('view-financial')" class="w-8 h-8 rounded-full bg-gray-600 text-white flex items-center justify-center"><i class="fa-solid fa-arrow-left text-sm"></i></button>
+      <h2 class="text-base font-extrabold text-gray-800">Financial Service</h2>
+    </div>
+    <div class="flex-1 overflow-y-auto p-3.5 space-y-3.5 no-scrollbar">
+      <div class="bg-white rounded-xl p-3 text-center border">
+        <div class="w-10 h-10 mx-auto rounded bg-[#1E2756] text-white flex items-center justify-center font-bold text-xs">DB</div>
+        <div class="text-xs font-extrabold mt-1">Dashen Bank</div>
+      </div>
+
+      <div class="tb-green rounded-2xl p-4 text-white">
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div><div class="text-white/90">Max telebirr mela limit</div><div class="text-base font-extrabold">10,000.00</div></div>
+          <div><div class="text-white/90">telebirr Sanduq Balance</div><div id="display-sanduq-balance" class="text-base font-extrabold">2,500.00</div></div>
+        </div>
+        <div class="mt-3 pt-2 border-t border-white/20 text-xs">
+          <div class="text-white/90">Available telebirr mela limit</div>
+          <div id="display-mela-limit" class="text-base font-extrabold">10,000.00</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <button onclick="switchFinTab('mela')" id="fin-tab-mela" class="flex flex-col items-center">
+          <div class="w-14 h-14 rounded-full bg-white border-2 border-[#1E2756] flex flex-col items-center justify-center"><span class="text-[10px] font-extrabold tb-text-blue">telebirr</span><span class="text-[10px] font-extrabold tb-text-yellow">mela</span></div>
+          <span class="text-[11px] font-bold mt-1">Micro Credit</span>
+        </button>
+        <button onclick="switchFinTab('sanduq')" id="fin-tab-sanduq" class="flex flex-col items-center opacity-75">
+          <div class="w-14 h-14 rounded-full bg-white border flex flex-col items-center justify-center"><span class="text-[10px] font-extrabold tb-text-blue">telebirr</span><span class="text-[10px] font-extrabold text-amber-500">sanduq</span></div>
+          <span class="text-[11px] font-semibold mt-1">Micro Saving</span>
+        </button>
+        <button onclick="switchFinTab('endekise')" id="fin-tab-endekise" class="flex flex-col items-center opacity-75">
+          <div class="w-14 h-14 rounded-full bg-white border flex flex-col items-center justify-center"><span class="text-[10px] font-extrabold tb-text-blue">telebirr</span><span class="text-[10px] font-extrabold text-orange-500">endekise</span></div>
+          <span class="text-[11px] font-semibold mt-1">Overdraft</span>
+        </button>
+      </div>
+
+      <div id="fin-content-mela" class="space-y-2.5">
+        <div class="bg-white rounded-xl p-3 flex justify-between items-center border text-xs font-bold">
+          <span>My telebirr mela</span>
+          <span class="tb-text-blue">Active Loan: <b id="active-loan-display">0.00</b> ETB</span>
+        </div>
+        <h3 class="text-xs font-extrabold tb-text-blue">mela Products</h3>
+        <div class="bg-white rounded-xl p-3.5 border border-gray-300 flex justify-between items-center">
+          <div><div class="text-sm font-extrabold">mela daily</div><div class="text-xs text-gray-500">Credit limit 5.00 to 2000.00 ETB</div></div>
+          <button onclick="openMelaLoanMod
+
+al('mela daily', 2000)" class="border border-[#8DC63F] tb-text-green font-bold text-xs px-4 py-1.5 rounded-lg">Apply</button>
+        </div>
+        <div class="bg-white rounded-xl p-3.5 border border-gray-300 flex justify-between items-center">
+          <div><div class="text-sm font-extrabold">mela weekly</div><div class="text-xs text-gray-500">Credit limit 5.00 to 5000.00 ETB</div></div>
+          <button onclick="openMelaLoanModal('mela weekly', 5000)" class="border border-[#8DC63F] tb-text-green font-bold text-xs px-4 py-1.5 rounded-lg">Apply</button>
+        </div>
+        <div class="bg-white rounded-xl p-3.5 border border-gray-300 flex justify-between items-center">
+          <div><div class="text-sm font-extrabold">mela monthly</div><div class="text-xs text-gray-500">Credit limit 5.00 to 10000.00 ETB</div></div>
+          <button onclick="openMelaLoanModal('mela monthly', 10000)" class="border border-[#8DC63F] tb-text-green font-bold text-xs px-4 py-1.5 rounded-lg">Apply</button>
+        </div>
+      </div>
+
+      <div id="fin-content-sanduq" class="hidden bg-white rounded-xl p-4 border space-y-2.5">
+        <h3 class="text-sm font-extrabold">telebirr Sanduq Saving</h3>
+        <div class="flex gap-2">
+          <input id="sanduq-amount-input" type="number" placeholder="Amount (ETB)" class="flex-1 border rounded-lg px-3 py-2 text-sm outline-none" />
+          <button onclick="depositSanduq()" class="tb-green text-white font-bold text-xs px-4 py-2 rounded-lg">Save Now</button>
+        </div>
+      </div>
+
+      <div id="fin-content-endekise" class="hidden bg-white rounded-xl p-4 border">
+        <h3 class="text-sm font-extrabold">telebirr Endekise Overdraft</h3>
+        <p class="text-xs text-gray-500 mt-1">Available Overdraft Limit: <b>500.00 ETB</b></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. TRANSACTION HISTORY -->
+  <div id="view-transactions" class="hidden absolute inset-0 bg-[#F4F6F5] z-30 flex flex-col animate-fade">
+    <div class="tb-green text-white px-4 py-3.5 flex items-center gap-3">
+      <button onclick="closeSubView('view-transactions')" class="w-8 h-8 rounded-full bg-black/20 flex items-center justify-center"><i class="fa-solid fa-arrow-left text-sm"></i></button>
+      <h2 class="text-base font-bold">Transaction Details</h2>
+    </div>
+    <div id="transactions-list-container" class="flex-1 overflow-y-auto p-3.5 space-y-2.5 no-scrollbar"></div>
+  </div>
+
+  <!-- 7. MODAL -->
+  <div id="action-modal" class="hidden absolute inset-0 bg-black/60 z-50 flex items-end sm:items-center justify-center">
+    <div class="bg-white w-full max-w-[420px] rounded-t-3xl sm:rounded-3xl p-5 animate-fade max-h-[85vh] overflow-y-auto">
+      <div class="flex justify-between items-center pb-3 border-b">
+        <h3 id="modal-title" class="text-base font-extrabold text-gray-900">Action</h3>
+        <button onclick="closeActionModal()" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="modal-body" class="mt-4"></div>
+    </div>
+  </div>
+
+  <div id="toast-box" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-lg z-50 whitespace-nowrap"></div>
+</div>
+
+<script>
+  const DEFAULT_STATE = {
+    phone: "911234567",
+    balance: 12450.00,
+    endekise: 500.00,
+    reward: 85.50,
+    sanduq: 2500.00,
+    melaLimit: 10000.00,
+    activeLoan: 0.00,
+    hideBalance: false,
+    transactions: [
+      { id: "TXN98234101", title: "Transfer from CBE", type: "credit", amount: 5000.00, date: "31 Dec 2026, 14:20", party: "CBE Account" },
+      { id: "TXN98233984", title: "Buy Package (10GB)", type: "debit", amount: 350.00, date: "30 Dec 2026, 09:15", party: "Ethio telecom" },
+      { id: "TXN98231102", title: "Pay Merchant - Shoa", type: "debit", amount: 1240.00, date: "28 Dec 2026, 18:42", party: "Merchant #40921" }
+    ]
+  };
+
+  let appState = JSON.parse(localStorage.getItem("tb_superapp_v1")) || JSON.parse(JSON.stringify(DEFAULT_STATE));
+  const saveState = () =>
+
+{ localStorage.setItem("tb_superapp_v1", JSON.stringify(appState)); renderBalances(); };
+  const formatMoney = n => Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  function resetDemoData() { appState = JSON.parse(JSON.stringify(DEFAULT_STATE)); saveState(); showToast("Demo Data Reset!"); }
+
+  window.onload = () => {
+    renderBalances();
+    renderPaymentCategories();
+    renderMiniApps();
+    setTimeout(() => { document.getElementById("view-splash").classList.add("hidden"); goToView("view-onboarding"); }, 1400);
+  };
+
+  function goToView(id) {
+    ["view-splash", "view-onboarding", "view-login", "view-main"].forEach(v => document.getElementById(v).classList.add("hidden"));
+    document.getElementById(id).classList.remove("hidden");
+  }
+
+  function nextSlide(idx) {
+    document.querySelectorAll(".slide-item").forEach((el, i) => el.classList.toggle("hidden", i !== idx));
+    [0, 1, 2].forEach(i => document.getElementById(dot-${i}).className = i === idx ? "w-2.5 h-2.5 rounded-full bg-[#0072BC]" : "w-2.5 h-2.5 rounded-full bg-white/50");
+  }
+
+  function proceedToPin() {
+    const p = document.getElementById("login-phone-input").value.trim();
+    if (p.length < 9) return showToast("Enter 9-digit mobile number");
+    appState.phone = p;
+    document.getElementById("display-login-phone").innerText = "+251" + p;
+    document.getElementById("login-step-phone").classList.add("hidden");
+    document.getElementById("login-step-pin").classList.remove("hidden");
+  }
+
+  function backToPhone() {
+    document.getElementById("login-step-pin").classList.add("hidden");
+    document.getElementById("login-step-phone").classList.remove("hidden");
+  }
+
+  function completeLogin() {
+    if (document.getElementById("login-pin-input").value.trim().length < 4) return showToast("Enter PIN");
+    saveState();
+    document.getElementById("account-phone-label").innerText = "+251 " + appState.phone;
+    goToView("view-main");
+  }
+
+  function logoutApp() { backToPhone(); goToView("view-login"); }
+
+  function switchMainTab(tabId) {
+    ["tab-home", "tab-payment", "tab-apps", "tab-account"].forEach(t => document.getElementById(t).classList.add("hidden"));
+    document.getElementById(tabId).classList.remove("hidden");
+    document.querySelectorAll(".nav-btn").forEach(b => { b.classList.add("opacity-80"); b.querySelector(".nav-dot").classList.add("hidden"); });
+    const active = document.getElementById("nav-" + tabId);
+    if (active) { active.classList.remove("opacity-80"); active.querySelector(".nav-dot").classList.remove("hidden"); }
+  }
+
+  function openSubView(id) { if (id === "view-transactions") renderTransactions(); document.getElementById(id).classList.remove("hidden"); }
+  function closeSubView(id) { document.getElementById(id).classList.add("hidden"); }
+
+  function toggleBalanceVisibility() { appState.hideBalance = !appState.hideBalance; saveState(); }
+  function renderBalances() {
+    const m = "**";
+    document.getElementById("display-main-balance").innerText = appState.hideBalance ? m : formatMoney(appState.balance);
+    document.getElementById("display-endekise-balance").innerText = appState.hideBalance ? m : formatMoney(appState.endekise);
+    document.getElementById("display-reward-balance").innerText = appState.hideBalance ? m : formatMoney(appState.reward);
+    document.getElementById("display-sanduq-balance").innerText = appState.hideBalance ? m : formatMoney(appState.sanduq);
+    document.getElementById("display-mela-limit").innerText = appState.hideBalance ? m : formatMoney(appState.melaLimit);
+    document.getElementById("active-loan-display").innerText = formatMoney(appState.activeLoan);
+    document.getElementById("eye-icon-main").className = appState.hideBalance ? "fa-regular fa-eye-slash" : "fa-regular fa-eye";
+  }
+
+  const PAYMENT_CATEGORIES = [
+    { name: "Utility", icon: "fa-screwdriver-wrench", items: ["Ethiopian Electric Utility", "Addis Ababa Water (AAWSA)"] },
+    { name: "Tax and Government Service", icon: "fa-landmark", items: ["Ministry of Revenues", "Traffic Penalty"
+
+] },
+    { name: "Transport Service", icon: "fa-bus", items: ["Anbessa City Bus", "Sheger Express"] },
+    { name: "Entertainment Service", icon: "fa-tv", items: ["DSTV Subscription", "Canal+ Ethiopia"] },
+    { name: "E-commerce", icon: "fa-cart-shopping", items: ["Telegebeya", "Zmall", "Ashewa"] },
+    { name: "Event and Ticketing", icon: "fa-ticket", items: ["Ethiopian Airlines Ticket", "Guzo Go"] },
+    { name: "Education fee", icon: "fa-graduation-cap", items: ["Addis Ababa University", "ACT American College"] },
+    { name: "Fundraising", icon: "fa-hand-holding-heart", items: ["Mekedonia Humanitarian", "Red Cross Ethiopia"] },
+    { name: "Insurance", icon: "fa-shield-heart", items: ["Ethiopian Insurance Corp"] }
+  ];
+
+  function renderPaymentCategories() {
+    document.getElementById("payment-categories-list").innerHTML = PAYMENT_CATEGORIES.map((c, i) => 
+      <div class="bg-white rounded-xl shadow-xs overflow-hidden">
+        <button onclick="document.getElementById('cat-${i}').classList.toggle('hidden')" class="w-full p-3.5 flex items-center justify-between text-left">
+          <div class="flex items-center gap-3"><span class="w-7 h-7 rounded-lg bg-green-50 flex items-center justify-center tb-text-green text-sm"><i class="fa-solid ${c.icon}"></i></span><span class="text-xs font-bold text-gray-800">${c.name}</span></div>
+          <i class="fa-solid fa-chevron-down text-gray-400 text-xs"></i>
+        </button>
+        <div id="cat-${i}" class="hidden px-3.5 pb-3 border-t bg-gray-50 space-y-1.5">
+          ${c.items.map(it => <button onclick="openBillPayModal('${it}')" class="w-full text-left text-xs font-semibold py-1.5 flex justify-between"><span>${it}</span><span class="tb-text-blue font-bold">Pay &rarr;</span></button>).join("")}
+        </div>
+      </div>).join("");
+  }
+
+  const APPS_1 = [
+    { name: "My Ethiotel", icon: "fa-e", color: "tb-text-green" },
+    { name: "Telegebeya", icon: "fa-bag-shopping", color: "text-amber-500" },
+    { name: "Ethiopian Airlines", icon: "fa-plane", color: "text-emerald-700" },
+    { name: "DSTV", icon: "fa-satellite-dish", color: "text-blue-600" },
+    { name: "Public Transport", icon: "fa-bus", color: "text-green-600" },
+    { name: "WebSprix", icon: "fa-wifi", color: "text-gray-900" },
+    { name: "Zmall", icon: "fa-z", color: "text-red-600" },
+    { name: "Ahun", icon: "fa-bolt", color: "text-indigo-600" },
+    { name: "Digital Equb", icon: "fa-people-group", color: "text-emerald-600" },
+    { name: "Tikus Delivery", icon: "fa-motorcycle", color: "text-orange-600" },
+    { name: "Hulu beje", icon: "fa-store", color: "text-amber-800" },
+    { name: "Ashewa", icon: "fa-cart-plus", color: "text-green-600" }
+  ];
+  const APPS_2 = [
+    { name: "Guzo Go", icon: "fa-route", color: "text-blue-800" },
+    { name: "ACT American", icon: "fa-building-columns", color: "text-sky-600" },
+    { name: "AfroRead", icon: "fa-book-open", color: "text-purple-700" }
+  ];
+
+  function renderMiniApps() {
+    const card = a => <button onclick="openMiniApp('${a.name}')" class="bg-white rounded-xl p-3 flex flex-col items-center shadow-xs"><div class="w-10 h-10 rounded-xl bg-gray-50 flex items-center justify-center ${a.color} text-lg mb-1"><i class="fa-solid ${a.icon}"></i></div><span class="text-[11px] font-semibold text-center">${a.name}</span></button>;
+    document.getElementById("mini-apps-grid").innerHTML = APPS_1.map(card).join("");
+    document.getElementById("mini-apps-grid-2").innerHTML = APPS_2.map(card).join("");
+  }
+
+  function switchFinTab(t) {
+    ["mela", "sanduq", "endekise"].forEach(x => {
+      document.getElementById(fin-content-${x}).classList.add("hidden");
+      document.getElementById(fin-tab-${x}).classList.add("opacity-75");
+    });
+    document.getElementById(fin-content-${t}).classList.remove("hidden");
+    document.getElementById(fin-tab-${t}).classList.remove("opacity-75");
+  }
+
+  function openMelaLoanModal(name, max) {
+    const allowed = Math.min(max, appState.melaLimit);
+    document.getElementById("modal-title").innerText = Apply for ${name};
+
+document.getElementById("modal-body").innerHTML = 
+      <div class="space-y-3">
+        <div class="bg-green-50 p-3 rounded-xl text-xs">Available Limit: <b>${formatMoney(allowed)} ETB</b></div>
+        <input id="loan-amt" type="number" value="${Math.min(500, allowed)}" class="w-full border rounded-xl px-3.5 py-2.5 text-sm font-bold outline-none" />
+        <button onclick="processMelaLoan('${name}', ${allowed})" class="w-full tb-green text-white font-bold py-3 rounded-xl">Confirm & Disburse</button>
+      </div>;
+    document.getElementById("action-modal").classList.remove("hidden");
+  }
+
+  function processMelaLoan(name, allowed) {
+    const amt = parseFloat(document.getElementById("loan-amt").value);
+    if (!amt  amt < 5  amt > allowed) return showToast(Enter 5 - ${allowed} ETB);
+    appState.balance += amt;
+    appState.melaLimit -= amt;
+    appState.activeLoan += amt;
+    const id = recordTransaction(${name} Loan, "credit", amt, "Dashen Bank Mela");
+    showReceiptModal(${name} Approved, amt, "Dashen Bank Mela", id);
+  }
+
+  function depositSanduq() {
+    const amt = parseFloat(document.getElementById("sanduq-amount-input").value);
+    if (!amt  amt <= 0  amt > appState.balance) return showToast("Invalid amount");
+    appState.balance -= amt;
+    appState.sanduq += amt;
+    document.getElementById("sanduq-amount-input").value = "";
+    recordTransaction("Sanduq Saving Deposit", "debit", amt, "telebirr Sanduq");
+    showToast(${formatMoney(amt)} ETB Saved!);
+  }
+
+  function openActionModal(type) {
+    const title = document.getElementById("modal-title");
+    const body = document.getElementById("modal-body");
+    if (type === "send_money") {
+      title.innerText = "Send Money";
+      body.innerHTML = <div class="space-y-3">
+        <input id="tx-to" type="tel" value="+251 912345678" class="w-full border rounded-xl px-3.5 py-2.5 text-sm font-bold outline-none" />
+        <input id="tx-amt" type="number" placeholder="Amount (ETB)" class="w-full border rounded-xl px-3.5 py-2.5 text-sm font-bold outline-none" />
+        <button onclick="executeDebit('Send Money', document.getElementById('tx-to').value, parseFloat(document.getElementById('tx-amt').value))" class="w-full tb-blue text-white font-bold py-3 rounded-xl">Send Now</button>
+      </div>;
+    } else if (type === "buy_airtime") {
+      title.innerText = "Buy Airtime (10%+ Bonus)";
+      body.innerHTML = <div class="space-y-3">
+        <input id="air-to" type="tel" value="+251 ${appState.phone}" class="w-full border rounded-xl px-3.5 py-2.5 text-sm font-bold outline-none" />
+        <input id="air-amt" type="number" value="50" class="w-full border rounded-xl px-3.5 py-2.5 text-sm font-bold outline-none" />
+        <button onclick="executeDebit('Buy Airtime', document.getElementById('air-to').value, parseFloat(document.getElementById('air-amt').value), true)" class="w-full tb-green text-white font-bold py-3 rounded-xl">Recharge Now</button>
+      </div>;
+    } else if (type === "buy_package") {
+      title.innerText = "Buy Package";
+      body.innerHTML = <div class="space-y-2">
+        <button onclick="executeDebit('Daily 1GB Package', 'Ethio telecom', 35, true)" class="w-full border p-3 rounded-xl flex justify-between text-xs font-bold"><span>Daily 1GB + 30 Min</span><span class="tb-text-blue">35 ETB</span></button>
+        <button onclick="executeDebit('Monthly 15GB Package', 'Ethio telecom', 450, true)" class="w-full border p-3 rounded-xl flex justify-between text-xs font-bold"><span>Monthly 15GB Super</span><span class="tb-text-blue">450 ETB</span></button>
+      </div>;
+    } else if (type === "transfer_bank") {
+      title.innerText = "Transfer to Bank";
+      body.innerHTML = `<div class="space-y-3">
+        <select id="bk-name" class="w-full border rounded-xl px-3 py-2.5 text-xs font-bold"><option>Commercial Bank of Ethiopia (CBE)</option><option>Dashen Bank</option><option>Awash Bank</option></select>
+        <input id="bk-acc" type="number" value="100029384756" class="w-full border rounded-xl px-3.5 py-2.5 text-sm font-bold outline
+
+-none" />
+        <input id="bk-amt" type="number" placeholder="Amount (ETB)" class="w-full border rounded-xl px-3.5 py-2.5 text-sm font-bold outline-none" />
+        <button onclick="executeDebit('Bank Transfer (' + document.getElementById('bk-name').value + ')', document.getElementById('bk-acc').value, parseFloat(document.getElementById('bk-amt').value))" class="w-full tb-blue text-white font-bold py-3 rounded-xl">Transfer Now</button>
+      </div>;
+    } else if (type === "pay_merchant" || type === "scan_qr") {
+      title.innerText = type === "scan_qr" ? "Scan QR Code" : "Pay for Merchant";
+      body.innerHTML = <div class="space-y-3">
+        ${type === "scan_qr" ? <div class="w-44 h-44 mx-auto rounded-2xl bg-gray-900 relative overflow-hidden flex items-center justify-center border-4 border-[#8DC63F]"><i class="fa-solid fa-qrcode text-white/30 text-7xl"></i><div class="scanner-beam absolute left-2 right-2 h-0.5 bg-[#8DC63F]"></div></div> : ""}
+        <input id="m-id" type="text" value="550192 (Tomoca Coffee)" class="w-full border rounded-xl px-3.5 py-2.5 text-xs font-bold outline-none" />
+        <input id="m-amt" type="number" value="180" class="w-full border rounded-xl px-3.5 py-2.5 text-sm font-bold outline-none" />
+        <button onclick="executeDebit('Merchant Payment', document.getElementById('m-id').value, parseFloat(document.getElementById('m-amt').value))" class="w-full tb-green text-white font-bold py-3 rounded-xl">Pay Merchant</button>
+      </div>;
+    } else if (type === "cash_in_out") {
+      title.innerText = "Agent Cash In";
+      body.innerHTML = <div class="space-y-3">
+        <input id="ci-amt" type="number" value="1000" class="w-full border rounded-xl px-3.5 py-2.5 text-sm font-bold outline-none" />
+        <button onclick="processCashIn(parseFloat(document.getElementById('ci-amt').value))" class="w-full tb-green text-white font-bold py-3 rounded-xl">Deposit Cash (+ETB)</button>
+      </div>;
+    } else if (type === "my_qr") {
+      title.innerText = "My Receive QR";
+      body.innerHTML = <div class="text-center py-3"><i class="fa-solid fa-qrcode text-8xl"></i><div class="font-bold text-sm mt-2">Selam, CXQMD (+251 ${appState.phone})</div></div>;
+    } else {
+      title.innerText = "Quick Search";
+      body.innerHTML = <div class="grid grid-cols-2 gap-2 text-xs">
+        <button onclick="openActionModal('send_money')" class="p-3 bg-gray-50 rounded-xl font-bold">Send Money</button>
+        <button onclick="openActionModal('buy_airtime')" class="p-3 bg-gray-50 rounded-xl font-bold">Buy Airtime</button>
+        <button onclick="openSubView('view-financial'); closeActionModal();" class="p-3 bg-gray-50 rounded-xl font-bold">telebirr mela</button>
+        <button onclick="openActionModal('transfer_bank')" class="p-3 bg-gray-50 rounded-xl font-bold">Transfer to Bank</button>
+      </div>;
+    }
+    document.getElementById("action-modal").classList.remove("hidden");
+  }
+
+  function openBillPayModal(name) {
+    document.getElementById("modal-title").innerText = name;
+    document.getElementById("modal-body").innerHTML = <div class="space-y-3">
+      <input id="b-ref" type="text" value="REF-2026-991" class="w-full border rounded-xl px-3.5 py-2.5 text-xs font-bold outline-none" />
+      <input id="b-amt" type="number" value="420" class="w-full border rounded-xl px-3.5 py-2.5 text-sm font-bold outline-none" />
+      <button onclick="executeDebit('${name}', document.getElementById('b-ref').value, parseFloat(document.getElementById('b-amt').value))" class="w-full tb-green text-white font-bold py-3 rounded-xl">Pay Bill</button>
+    </div>;
+    document.getElementById("action-modal").classList.remove("hidden");
+  }
+
+  function openMiniApp(name) {
+    document.getElementById("modal-title").innerText = name;
+    document.getElementById("modal-body").innerHTML = <div class="space-y-3 text-center">
+      <p class="text-xs text-gray-600">Pay directly inside <b>${name}</b> with telebirr.</p>
+      <input id="ma-amt" type="number" value="250" class="w-full border rounded-xl px-3.5 py-2.5 text-sm font
+
+-bold text-center outline-none" />
+      <button onclick="executeDebit('${name} Payment', '${name} Mini-App', parseFloat(document.getElementById('ma-amt').value))" class="w-full tb-blue text-white font-bold py-3 rounded-xl">Pay with telebirr</button>
+    </div>;
+    document.getElementById("action-modal").classList.remove("hidden");
+  }
+
+  function executeDebit(title, party, amount, addReward = false) {
+    if (!amount || amount <= 0) return showToast("Enter valid amount");
+    if (amount > appState.balance) return showToast("Insufficient balance!");
+    appState.balance -= amount;
+    if (addReward) appState.reward += amount * 0.10;
+    const id = recordTransaction(title, "debit", amount, party);
+    showReceiptModal(title, amount, party, id);
+  }
+
+  function processCashIn(amount) {
+    if (!amount || amount <= 0) return;
+    appState.balance += amount;
+    const id = recordTransaction("Agent Cash In", "credit", amount, "Addis Ababa Agent");
+    showReceiptModal("Cash In Successful", amount, "Ethio telecom Agent", id);
+  }
+
+  function recordTransaction(title, type, amount, party) {
+    const id = "TXN" + Math.floor(10000000 + Math.random() * 90000000);
+    const date = new Date().toLocaleString("en-GB", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    appState.transactions.unshift({ id, title, type, amount, date, party });
+    saveState();
+    return id;
+  }
+
+  function showReceiptModal(title, amount, party, id) {
+    document.getElementById("modal-title").innerText = "Receipt";
+    document.getElementById("modal-body").innerHTML = 
+      <div class="text-center py-2">
+        <div class="w-12 h-12 mx-auto rounded-full tb-green text-white flex items-center justify-center text-xl"><i class="fa-solid fa-check"></i></div>
+        <div class="text-2xl font-extrabold mt-2">${formatMoney(amount)} ETB</div>
+        <div class="text-xs font-bold tb-text-green">${title}</div>
+        <div class="bg-gray-50 rounded-xl p-3 mt-3 text-left space-y-1.5 text-xs border">
+          <div class="flex justify-between"><span class="text-gray-500">Txn ID:</span><b>${id}</b></div>
+          <div class="flex justify-between"><span class="text-gray-500">To/From:</span><b>${party}</b></div>
+          <div class="flex justify-between"><span class="text-gray-500">New Balance:</span><b class="tb-text-blue">${formatMoney(appState.balance)} ETB</b></div>
+        </div>
+        <button onclick="closeActionModal()" class="w-full mt-4 tb-blue text-white font-bold py-2.5 rounded-xl">Done</button>
+      </div>;
+  }
+
+  function closeActionModal() { document.getElementById("action-modal").classList.add("hidden"); }
+
+  function renderTransactions() {
+    document.getElementById("transactions-list-container").innerHTML = appState.transactions.map(t => 
+      <div class="bg-white rounded-xl p-3.5 shadow-xs flex justify-between items-center">
+        <div>
+          <div class="text-xs font-extrabold text-gray-800">${t.title}</div>
+          <div class="text-[10px] text-gray-400 mt-0.5">${t.date} • ${t.id}</div>
+        </div>
+        <div class="text-xs font-extrabold ${t.type === 'credit' ? 'tb-text-green' : 'text-red-600'}">
+          ${t.type === 'credit' ? '+' : '-'}${formatMoney(t.amount)} ETB
+        </div>
+      </div>`).join("");
+  }
+
+  let isAm = false;
+  function toggleAppLang() { isAm = !isAm; document.getElementById("header-lang-label").innerText = isAm ? "አማርኛ" : "English"; }
+  function showToast(msg) {
+    const b = document.getElementById("toast-box");
+    b.innerText = msg; b.classList.remove("hidden");
+    setTimeout(() => b.classList.add("hidden"), 2500);
+  }
+</script>
+</body>
+</html>
